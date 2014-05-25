@@ -1,4 +1,3 @@
 Welcome to the tsphot wiki!
 
-Contents:
-How-to documents
+This wiki documents how to use tsphot programs and gives a cookbook for scripts.
