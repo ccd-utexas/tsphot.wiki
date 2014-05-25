@@ -4,7 +4,7 @@
 # Reducing data
 
 ## Online analysis reductions
-* [How to do online analysis of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-do-online-analysis)
+* [How to do online analysis of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-do-online-analysis-of-an-SPE-file)
 
 ## Post-acquisition reductions
 * [How to verify timestamps of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-verify-timestamps-of-an-SPE-file)
