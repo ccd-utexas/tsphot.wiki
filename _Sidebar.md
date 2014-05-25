@@ -1,3 +1,3 @@
-# heading 1
-## heading 2
-sidebar
+# Reducing data
+## Online analysis reductions
+## Post-acquisition reductions
