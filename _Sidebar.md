@@ -1,3 +1,5 @@
+# Home
+[Home](https://github.com/ccd-utexas/tsphot/wiki)
 # Reducing data
 ## Online analysis reductions
 ## Post-acquisition reductions
