@@ -1,0 +1,59 @@
+Timestamps from .spe files LightField include an absolute timestamp from the data acquisition computer and relative timestamps from the ProEM's internal timer-counter card. See [Princeton Instruments SPE 3.0 File Format Specification](ftp://ftp.princetoninstruments.com/Public/Manuals/Princeton%20Instruments/SPE%203.0%20File%20Format%20Specification.pdf) for details.
+* The "exposure started" timestamp from the XML footer metadata is from the system clock of the data acquisition computer. The event corresponds to when "Run Infinite" or "Acquire" were first clicked. The system clock of the data acquisition computer is maintained to within 10 ms of UTC by [Domain Time II Client](https://www.greyware.com/software/domaintime/) (software for maintaining Windows internet time servers) and [Trimble GPS Visual Timing Studio](http://www.trimble.com/timing/thunderbolt-e.aspx).
+* The "exposure started" timestamp that accompanies each data frame is from the ProEM internal timer-counter card. The card counts 1E6 ticks per second, starting from the XML footer metadata exposure started timestamp, i.e. when "Run Infinite" or "Acquire" were first clicked. The timer-counter card is an independent check for timings. The card has a drift of ~ -6 microseconds/second. The timestamps from the card is an independent check of timings.
+* When triggered with "Readout Per Frame", the timestamps for each frame are integer seconds, since the Trimble GPS Thunderbolt E is connected directly to the ProEM EXT-SYNC port. **Your effective timestamps are integer seconds.**
+
+Example script for formatting timestamps from .spe:
+```
+In [1]:
+
+cd 'C:/Users/admin/Documents/GitHub/tsphot/'
+C:\Users\admin\Documents\GitHub\tsphot
+In [2]:
+
+from __future__ import print_function
+from __future__ import division
+import read_spe
+import datetime as dt
+import dateutil.parser
+In [3]:
+
+file_path = 'D:/sync_to_White_Dwarf_Archive/20140524/QSVir/QSVir.spe'
+spe = read_spe.File(file_path)
+In [45]:
+
+# TODO: use beautiful soup to pull from lxml. get:
+# triggerResponse: readoutPerTrigger
+# result = spe.footer_metadata.DataHistories.DataHistory.Origin.iterfind("Hardware")
+# result
+Out[45]:
+<generator object select at 0x0000000009582510>
+In [46]:
+
+for r in result:
+    print(r)
+In [16]:
+
+ts_event = spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['event']
+ts_begin = spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['absoluteTime']
+print(ts_event, ts_begin)
+dt_begin = dateutil.parser.parse(ts_begin)
+ExposureStarted 2014-05-24T05:34:27.7733103Z
+In [6]:
+
+# need utc, diffs
+ticks_per_second = int(spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['resolution'])
+for idx in xrange(spe.get_num_frames()):
+    (frame, metadata) = spe.get_frame(idx)
+    if idx == 0:
+        ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
+        dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
+        print(metadata['frame_tracking_number'], dt_new_abs.isoformat())
+        continue
+    else:
+        dt_old_abs = dt_new_abs
+        ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
+        dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
+        dt_diff = dt_new_abs - dt_old_abs
+        print(metadata['frame_tracking_number'], dt_new_abs.isoformat(), dt_diff)
+```
