@@ -1,4 +1,6 @@
 How to reduce data for online analysis. This is a quick hack as of 2014-05-25.
+
+On argos-dev2, open an IPython Notebook and execute the following (substitute your data paths):
 ```
 In [1]:
 script_path = 'C:/Users/admin/Documents/GitHub/tsphot/do_spe_online.py'
@@ -13,3 +15,6 @@ import os
 fpath = os.path.join(file_path, file_name)
 %run "$script_path" --fpath "$fpath" -v
 ```
+Follow the instructions in the “INFO:” messages for opening Chrome to the plot file pdf:
+For the URL, put (also can use File > Open):
+file://\path\to\file.pdf
