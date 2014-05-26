@@ -1,6 +1,11 @@
 How to reduce data for online analysis. This is a quick hack as of 2014-05-25.
 
-On argos-dev2, open an IPython Notebook and execute the following (substitute your data paths):
+On argos-dev2, start an IPython Notebook from a Windows PowerShell:
+```
+> ipython notebook
+```
+
+Execute the following within the IPython Notebook (replace your data paths):
 ```
 In [1]:
 script_path = 'C:/Users/admin/Documents/GitHub/tsphot/do_spe_online.py'
