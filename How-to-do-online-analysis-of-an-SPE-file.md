@@ -22,4 +22,4 @@ fpath = os.path.join(file_path, file_name)
 ```
 Follow the instructions in the “INFO:” messages for opening Chrome to the plot file pdf:
 For the URL, put (also can use File > Open):
-file://\path\to\file.pdf
+file:///path/to/file.pdf
