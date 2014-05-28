@@ -8,41 +8,33 @@ Timestamps from .spe files LightField include an absolute timestamp from the dat
 Example script for formatting timestamps from .spe:
 ```
 In [1]:
-
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
 C:\Users\admin\Documents\GitHub\tsphot
-In [2]:
 
+In [2]:
 from __future__ import print_function
 from __future__ import division
 import read_spe
 import datetime as dt
 import dateutil.parser
-In [3]:
 
+In [3]:
 file_path = 'D:/sync_to_White_Dwarf_Archive/20140524/QSVir/QSVir.spe'
 spe = read_spe.File(file_path)
-In [45]:
 
+In [4]:
 # TODO: use beautiful soup to pull from lxml. get:
 # triggerResponse: readoutPerTrigger
 # result = spe.footer_metadata.DataHistories.DataHistory.Origin.iterfind("Hardware")
-# result
-Out[45]:
-<generator object select at 0x0000000009582510>
-In [46]:
 
-for r in result:
-    print(r)
-In [16]:
-
+In [5]:
 ts_event = spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['event']
 ts_begin = spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['absoluteTime']
 print(ts_event, ts_begin)
 dt_begin = dateutil.parser.parse(ts_begin)
 ExposureStarted 2014-05-24T05:34:27.7733103Z
-In [6]:
 
+In [6]:
 # need utc, diffs
 ticks_per_second = int(spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['resolution'])
 for idx in xrange(spe.get_num_frames()):
