@@ -3,6 +3,8 @@
 
 # Reducing data
 
+* [Interactive analysis with an SPE file](https://github.com/ccd-utexas/tsphot/wiki/Interactive-analysis-with-an-SPE-file)
+
 ## Online analysis reductions
 * [How to do online analysis of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-do-online-analysis-of-an-SPE-file)
 
