@@ -3,7 +3,6 @@ In an IPython Notebook:
 In [ ]:
 from __future__ import print_function
 import os
-import read_spe
 import matplotlib.pyplot as plt
 %matplotlib inline
 
@@ -18,9 +17,10 @@ In [ ]:
 cd "$script_path"
 
 In [ ]:
-spe = read_spe.File(fpath)
+import read_spe
 
 In [ ]:
+spe = read_spe.File(fpath)
 (frame, metadata) = spe.get_frame(-1)
 print(metadata)
 plt.imshow(frame)
