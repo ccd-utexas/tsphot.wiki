@@ -10,45 +10,49 @@ Example script for formatting timestamps from .spe:
 ```
 In [1]:
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
-C:\Users\admin\Documents\GitHub\tsphot
 
 In [2]:
 from __future__ import print_function
 from __future__ import division
+from bs4 import BeautifulSoup
 import read_spe
 import datetime as dt
 import dateutil.parser
+import os
+import csv
 
 In [3]:
-file_path = 'D:/sync_to_White_Dwarf_Archive/20140524/QSVir/QSVir.spe'
-spe = read_spe.File(file_path)
+file_path = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
+file_name = 'SDSS_J160036.83+272117.8.spe'
+file_full = os.path.join(file_path, file_name)
+spe = read_spe.File(file_full)
 
 In [4]:
-# TODO: use beautiful soup to pull from lxml. get:
-# triggerResponse: readoutPerTrigger
-# result = spe.footer_metadata.DataHistories.DataHistory.Origin.iterfind("Hardware")
+soup = BeautifulSoup(spe.footer_metadata, "xml")
+trigger_response = soup.find(name='TriggerResponse').text
+ts_begin = soup.find(name='TimeStamp', event='ExposureStarted').attrs['absoluteTime']
+dt_begin = dateutil.parser.parse(ts_begin)
+print(trigger_response)
+print(dt_begin)
 
 In [5]:
-ts_event = spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['event']
-ts_begin = spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['absoluteTime']
-print(ts_event, ts_begin)
-dt_begin = dateutil.parser.parse(ts_begin)
-ExposureStarted 2014-05-24T05:34:27.7733103Z
-
-In [6]:
 # need utc, diffs
-ticks_per_second = int(spe.footer_metadata.MetaFormat.MetaBlock.TimeStamp.attrib['resolution'])
-for idx in xrange(spe.get_num_frames()):
-    (frame, metadata) = spe.get_frame(idx)
-    if idx == 0:
-        ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
-        dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
-        print(metadata['frame_tracking_number'], dt_new_abs.isoformat())
-        continue
-    else:
-        dt_old_abs = dt_new_abs
-        ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
-        dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
-        dt_diff = dt_new_abs - dt_old_abs
-        print(metadata['frame_tracking_number'], dt_new_abs.isoformat(), dt_diff)
+# consider using pandas dataframe
+ticks_per_second = int(soup.find(name='TimeStamp', event='ExposureStarted').attrs['resolution'])
+file_out = os.path.join(file_path, 'timestamps.csv')
+with open(file_out, 'w') as fcsv:
+    csvwriter = csv.writer(fcsv, quoting=csv.QUOTE_NONNUMERIC)
+    for idx in xrange(spe.get_num_frames()):
+        (frame, metadata) = spe.get_frame(idx)
+        if idx == 0:
+            ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
+            dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
+            csvwriter.writerow([metadata['frame_tracking_number'], dt_new_abs.isoformat(), ''])
+            continue
+        else:
+            dt_old_abs = dt_new_abs
+            ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
+            dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
+            dt_diff = dt_new_abs - dt_old_abs
+            csvwriter.writerow([metadata['frame_tracking_number'], dt_new_abs.isoformat(), dt_diff])  
 ```
