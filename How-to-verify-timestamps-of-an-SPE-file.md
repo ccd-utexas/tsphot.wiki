@@ -55,7 +55,6 @@ print(df_metadata[:10])
 
 In [6]:
 # Write out as csv to data location.
-file_path = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
 csv_name = 'timestamps.csv'
 csv_full = os.path.join(file_path, csv_name)
 df_metadata.to_csv(csv_full, quoting=csv.QUOTE_NONNUMERIC)
