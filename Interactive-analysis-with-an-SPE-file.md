@@ -1,26 +1,22 @@
 In an IPython Notebook:
 ```
 In [ ]:
+cd 'C:/Users/admin/Documents/GitHub/tsphot/'
+
+In [ ]:
 from __future__ import print_function
 import os
+import read_spe
 import matplotlib.pyplot as plt
 %matplotlib inline
 
 In [ ]:
-# Until the tsphot is a package, cd to the script directory
-script_path = "/Users/harrold/Documents/GitHub/ccd-utexas/tsphot/"
-file_path = "/Users/harrold/Downloads/test_tsphot/lightfield/"
-file_name = "test_lightbox_10s 2014-05-20 21_56_08.spe"
-fpath = os.path.join(file_path, file_name)
+file_path = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
+file_name = 'SDSS_J160036.83+272117.8.spe'
+file_full = os.path.join(file_path, file_name)
+spe = read_spe.File(file_full)
 
 In [ ]:
-cd "$script_path"
-
-In [ ]:
-import read_spe
-
-In [ ]:
-spe = read_spe.File(fpath)
 (frame, metadata) = spe.get_frame(-1)
 print(metadata)
 plt.imshow(frame)
