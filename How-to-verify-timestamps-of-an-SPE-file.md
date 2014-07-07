@@ -9,16 +9,17 @@ Timestamps from .spe files from LightField include an absolute timestamp from th
 Example script for formatting timestamps from .spe:
 ```
 In [1]:
+# Until tsphot is a package, cd to where the read_spe module lives to import it.
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
 
 In [2]:
-from __future__ import print_function
-from __future__ import division
+from __future__ import print_function, division
+import os
 from bs4 import BeautifulSoup
 import read_spe
 import datetime as dt
 import dateutil.parser
-import os
+import pandas as pd
 import csv
 
 In [3]:
@@ -26,33 +27,36 @@ file_path = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
 file_name = 'SDSS_J160036.83+272117.8.spe'
 file_full = os.path.join(file_path, file_name)
 spe = read_spe.File(file_full)
+footer_metadata = BeautifulSoup(spe.footer_metadata, "xml")
 
 In [4]:
-soup = BeautifulSoup(spe.footer_metadata, "xml")
-trigger_response = soup.find(name='TriggerResponse').text
-ts_begin = soup.find(name='TimeStamp', event='ExposureStarted').attrs['absoluteTime']
+trigger_response = footer_metadata.find(name='TriggerResponse').text
+ts_begin = footer_metadata.find(name='TimeStamp', event='ExposureStarted').attrs['absoluteTime']
 dt_begin = dateutil.parser.parse(ts_begin)
+ticks_per_second = int(footer_metadata.find(name='TimeStamp', event='ExposureStarted').attrs['resolution'])
+# Check the trigger type, timestamp for beginning data acquisition, and ticks per second.
 print(trigger_response)
 print(dt_begin)
+print(ticks_per_second)
 
 In [5]:
-# need utc, diffs
-# consider using pandas dataframe
-ticks_per_second = int(soup.find(name='TimeStamp', event='ExposureStarted').attrs['resolution'])
-file_out = os.path.join(file_path, 'timestamps.csv')
-with open(file_out, 'w') as fcsv:
-    csvwriter = csv.writer(fcsv, quoting=csv.QUOTE_NONNUMERIC)
-    for idx in xrange(spe.get_num_frames()):
-        (frame, metadata) = spe.get_frame(idx)
-        if idx == 0:
-            ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
-            dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
-            csvwriter.writerow([metadata['frame_tracking_number'], dt_new_abs.isoformat(), ''])
-            continue
-        else:
-            dt_old_abs = dt_new_abs
-            ts_new_rel = metadata['time_stamp_exposure_started'] / ticks_per_second
-            dt_new_abs = dt_begin + dt.timedelta(seconds=ts_new_rel)
-            dt_diff = dt_new_abs - dt_old_abs
-            csvwriter.writerow([metadata['frame_tracking_number'], dt_new_abs.isoformat(), dt_diff])  
+idx_metadata_map = {}
+for idx in xrange(spe.get_num_frames()):
+    (frame, metadata) = spe.get_frame(idx)
+    idx_metadata_map[idx] = metadata
+df_metadata = pd.DataFrame.from_dict(idx_metadata_map, orient='index')
+df_metadata.set_index('frame_tracking_number')
+df_metadata = df_metadata.set_index(keys='frame_tracking_number')
+df_metadata = df_metadata[['time_stamp_exposure_started', 'time_stamp_exposure_ended']].applymap(lambda x: x / ticks_per_second)
+df_metadata = df_metadata[['time_stamp_exposure_started', 'time_stamp_exposure_ended']].applymap(lambda x : dt_begin + dt.timedelta(seconds=x))
+df_metadata[['diff_time_stamp_exposure_started', 'diff_time_stamp_exposure_ended']] = df_metadata - df_metadata.shift()
+# View the dataframe.
+print(df_metadata[:10])
+
+In [6]:
+# Write out as csv to data location.
+file_path = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
+csv_name = 'timestamps.csv'
+csv_full = os.path.join(file_path, csv_name)
+df_metadata.to_csv(csv_full, quoting=csv.QUOTE_NONNUMERIC)
 ```
