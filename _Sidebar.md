@@ -2,14 +2,14 @@
 
 * [Home](https://github.com/ccd-utexas/tsphot/wiki)
 
+# Interactive analysis
+
 * [Interactive analysis with an SPE file](https://github.com/ccd-utexas/tsphot/wiki/Interactive-analysis-with-an-SPE-file)
 
-# Reducing data
-
-## Online analysis reductions
+# Online analysis reductions
 
 * [How to do online analysis of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-do-online-analysis-of-an-SPE-file)
 
-## Post-acquisition reductions
+# Post-acquisition reductions
 
 * [How to verify timestamps of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-verify-timestamps-of-an-SPE-file)
