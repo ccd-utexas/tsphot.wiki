@@ -104,6 +104,9 @@ while True:
                    " FITS file:\n"+
                    " {fpath_fits}").format(dt_now=dt.datetime.now(),
                                             fpath_fits=fpath_fits))
+            ####################
+            # TODO: INSERT CALL TO AUTOGUIDING ROUTINE HERE
+            ####################
         except WindowsError as err:
             print(err, file=sys.stderr)
             print(("WARNING: A program has locked the FITS file.\n"+
@@ -111,10 +114,7 @@ while True:
                    " FITS file was not updated:\n"+
                    " {fpath_fits}").format(fpath_fits=fpath_fits),
                   file=sys.stderr)
-        ####################
-        # TODO: INSERT CALL TO AUTOGUIDING ROUTINE HERE
-        ####################
-    # Set comparison varibles for next iteration then sleep.
+    # Set comparison variables for next iteration then sleep.
     is_first_iter = False
     fsize_spe_old = fsize_spe_new
     bool_write_and_autoguide = False
