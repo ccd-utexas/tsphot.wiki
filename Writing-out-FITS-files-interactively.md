@@ -30,10 +30,10 @@ fpath_fits = os.path.join(fdir_fits, fname_fits)
 if not os.path.isfile(fpath_spe):
     raise IOError(("File does not exist: {fpath_spe}").format(fpath_spe=fpath_spe))
 print(("INFO:\n"+
-       "  SPE file:\n"+
-       "  {fpath_spe}\n"+
-       "  FITS file:\n"+
-       "  {fpath_fits}").format(fpath_spe=fpath_spe, fpath_fits=fpath_fits))
+       " SPE file:\n"+
+       " {fpath_spe}\n"+
+       " FITS file:\n"+
+       " {fpath_fits}").format(fpath_spe=fpath_spe, fpath_fits=fpath_fits))
 
 In [4]:
 def write_last_frame_to_fits(fpath_spe, fpath_fits):
@@ -57,7 +57,7 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits):
     hdulist = fits.HDUList([hdu])
     prihdr = hdulist[0].header
     prihdr['FCTIME']   = (dt.datetime.utcfromtimestamp(spe_ctime).isoformat(),
-                        'SPE file creation time (UTC, ISO 8601)')
+                          'SPE file creation time (UTC, ISO 8601)')
     prihdr['FCTIMEUX'] = (spe_ctime,
                           'SPE file creation time (Unix time)')
     prihdr['FRAMENUM'] = (metadata['frame_tracking_number'],
@@ -72,7 +72,7 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits):
 In [5]:
 sleep_time = 1 # seconds
 stop_msg = ("INFO: To stop program, hit Ctrl-C\n"+
-            "      If in IPython Notebook, click \'Interrupt Kernel\'.")
+            " If in IPython Notebook, click \'Interrupt Kernel\'.")
 sleep_msg = ("INFO: Sleeping for {num} seconds between iterations.").format(num=sleep_time)
 print(stop_msg)
 print(sleep_msg)
