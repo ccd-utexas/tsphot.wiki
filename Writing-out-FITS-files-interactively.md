@@ -1,6 +1,6 @@
 Prototype module for autoguiding.
 
-*NOTE:* As of 2014-07-26, do not use this script as-is for exporting from SPE to FITS. Use the "Export Data..." button in LightField then modify the FITS headers after export. The absolute timestamp in the SPE metadata XML footer is required for absolute timings. This script uses the file creation time as a temporary substitute for the absolute timestamp.
+**Note:** As of 2014-07-26, do not use this script as-is for exporting from SPE to FITS. Use the "Export Data..." button in LightField then modify the FITS headers after export. The absolute timestamp in the SPE metadata XML footer is required for absolute timings. This script uses the file creation time as a temporary substitute for the absolute timestamp.
 
 TODO:
 - Make a module config file using https://docs.python.org/2/library/configparser.html
