@@ -21,10 +21,10 @@ import matplotlib.pyplot as plt
 %matplotlib inline
 
 In [3]:
-fdir_spe = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
-fname_spe = 'SDSS_J160036.83+272117.8.spe'
-fpath_spe = os.path.join(fdir_spe, fname_spe)
-fdir_fits = fdir_spe
+fdir_spe   = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
+fname_spe  = 'SDSS_J160036.83+272117.8.spe'
+fpath_spe  = os.path.join(fdir_spe, fname_spe)
+fdir_fits  = fdir_spe
 fname_fits = 'temp.fits'
 fpath_fits = os.path.join(fdir_fits, fname_fits)
 if not os.path.isfile(fpath_spe):
