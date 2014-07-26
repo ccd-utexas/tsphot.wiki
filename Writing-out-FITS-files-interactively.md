@@ -81,7 +81,6 @@ print(sleep_msg)
 In [6]:
 # Note:
 # - If DS9 has temp.fits open, DS9 locks the file from being written to.
-#   This isn't a problem for other programs.
 is_first_iter = True
 while True:
     # Check the SPE file size for later comparison.
