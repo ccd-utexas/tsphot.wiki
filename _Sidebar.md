@@ -6,6 +6,8 @@
 
 * [Interactive analysis with an SPE file](https://github.com/ccd-utexas/tsphot/wiki/Interactive-analysis-with-an-SPE-file)
 
+* [Writing out FITS files interactively](https://github.com/ccd-utexas/tsphot/wiki/Writing-out-FITS-files-interactively)
+
 # Online analysis reductions
 
 * [How to do online analysis of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-do-online-analysis-of-an-SPE-file)
