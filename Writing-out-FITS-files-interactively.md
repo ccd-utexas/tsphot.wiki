@@ -46,9 +46,8 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits):
     - (0,0) is in upper left for N up, E left (from default chip orientation).
       The default for DS9 is (0,0) in lower left.
     - If DS9 has temp.fits open, DS9 locks the file from being written to.
-      This isn't a problem for other programs.
-    - Do not use the file creation time for your final reducitons.
-      Use the timestamp from the SPE metadata XML footer after clicking "Stop".
+    - Do not use the file creation time for your final reductions.
+      Use the timestamp from the SPE metadata XML footer, which is created after clicking "Stop".
     """
     spe_ctime = os.path.getctime(fpath_spe)
     spe = read_spe.File(fpath_spe)
