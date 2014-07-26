@@ -84,7 +84,6 @@ is_first_iter = True
 while True:
     # Check the SPE file size for later comparison.
     fsize_spe_new = os.path.getsize(fpath_spe)
-    print(fsize_spe_new)
     # On the first iteration, always write out a new FITS file...
     if is_first_iter:
         bool_write_and_autoguide = True
@@ -119,8 +118,6 @@ while True:
     fsize_spe_old = fsize_spe_new
     bool_write_and_autoguide = False
     time.sleep(sleep_time)
-    print('test: sleeping')
-    print(fsize_spe_old)
 ```
 
 For testing:
