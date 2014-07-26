@@ -71,8 +71,8 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits):
 
 In [5]:
 sleep_time = 1 # seconds
-stop_msg = ("INFO: To stop program, hit Ctrl-C\n"+
-            " If in IPython Notebook, click \'Interrupt Kernel\'.")
+stop_msg  = ("INFO: To stop program, hit Ctrl-C\n"+
+             " If in IPython Notebook, click \'Interrupt Kernel\'.")
 sleep_msg = ("INFO: Sleeping for {num} seconds between iterations.").format(num=sleep_time)
 print(stop_msg)
 print(sleep_msg)
