@@ -1,22 +1,22 @@
 In an IPython Notebook:
 ```python
-In [ ]:
+In [1]:
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
 
-In [ ]:
+In [2]:
 from __future__ import print_function
 import os
 import read_spe
 import matplotlib.pyplot as plt
 %matplotlib inline
 
-In [ ]:
+In [3]:
 file_path = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
 file_name = 'SDSS_J160036.83+272117.8.spe'
 file_full = os.path.join(file_path, file_name)
 spe = read_spe.File(file_full)
 
-In [ ]:
+In [4]:
 (frame, metadata) = spe.get_frame(-1)
 print(metadata)
 plt.imshow(frame)
