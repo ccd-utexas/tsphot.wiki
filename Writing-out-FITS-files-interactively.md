@@ -12,6 +12,7 @@ cd 'C:/Users/admin/Documents/GitHub/tsphot/'
 In [2]:
 from __future__ import print_function, division
 import os
+import sys
 import time
 import datetime as dt
 import read_spe
