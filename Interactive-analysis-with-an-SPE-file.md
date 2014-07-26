@@ -1,5 +1,5 @@
 In an IPython Notebook:
-```
+```python
 In [ ]:
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
 
