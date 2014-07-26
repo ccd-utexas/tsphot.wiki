@@ -76,39 +76,56 @@ sleep_msg = ("INFO: Sleeping for {num} seconds between iterations.").format(num=
 print(stop_msg)
 print(sleep_msg)
 
-In[]:
+In [6]:
+# Note:
+# - If DS9 has temp.fits open, DS9 locks the file from being written to.
+#   This isn't a problem for other programs.
 is_first_iter = True
 while True:
-    # Check if the SPE modification time for later comparison.
-    new_spe_mtime = os.path.getmtime(fpath_spe)
+    # Check the SPE file size for later comparison.
+    fsize_spe_new = os.path.getsize(fpath_spe)
+    print(fsize_spe_new)
     # On the first iteration, always write out a new FITS file...
     if is_first_iter:
         bool_write_and_autoguide = True
     # ...otherwise check that a new FITS file should be written out.
     else:
         # If LightField wrote to the SPE file, write out a new FITS file...
-        if old_spe_mtime < new_spe_mtime:
+        if fsize_spe_old < fsize_spe_new:
             bool_write_and_autoguide = True
         # ...otherwise do nothing.
         else:
             pass
     if bool_write_and_autoguide:
-        write_last_frame_to_fits(fpath_spe=fpath_spe,
-                                 fpath_fits=fpath_fits)
-        print(("INFO: FITS file updated at {dt_now}.").format(dt_now=dt.datetime.now()))
+        try:
+            write_last_frame_to_fits(fpath_spe=fpath_spe,
+                                     fpath_fits=fpath_fits)
+            print(("INFO: FITS file updated at {dt_now}.\n"+
+                   " FITS file:\n"+
+                   " {fpath_fits}").format(dt_now=dt.datetime.now(),
+                                            fpath_fits=fpath_fits))
+        except WindowsError as err:
+            print(err, file=sys.stderr)
+            print(("WARNING: A program has locked the FITS file.\n"+
+                   " Close the program (e.g. DS9) to allow writing to the FITS file.\n"+
+                   " FITS file was not updated:\n"+
+                   " {fpath_fits}").format(fpath_fits=fpath_fits),
+                  file=sys.stderr)
         ####################
         # TODO: INSERT CALL TO AUTOGUIDING ROUTINE HERE
         ####################
     # Set comparison varibles for next iteration then sleep.
     is_first_iter = False
-    old_spe_mtime = new_spe_mtime
+    fsize_spe_old = fsize_spe_new
     bool_write_and_autoguide = False
     time.sleep(sleep_time)
+    print('test: sleeping')
+    print(fsize_spe_old)
 ```
 
 For testing:
 ```python
-In [6]:
+In [7]:
 # TEST:
 # If test_hdulist is open, astropy probably has a lock on it.
 try:
