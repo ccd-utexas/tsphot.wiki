@@ -6,10 +6,10 @@ TODO:
 
 In an IPython notebook:
 ```python
-In[]:
+In [1]:
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
 
-In[]:
+In [2]:
 from __future__ import print_function, division
 import os
 import time
@@ -19,7 +19,7 @@ from astropy.io import fits
 import matplotlib.pyplot as plt
 %matplotlib inline
 
-In[]:
+In [3]:
 fdir_spe = 'D:/synced_to_White_Dwarf_Archive/20140629/SDSS_J160036.83+272117.8'
 fname_spe = 'SDSS_J160036.83+272117.8.spe'
 fpath_spe = os.path.join(fdir_spe, fname_spe)
@@ -34,7 +34,7 @@ print(("INFO:\n"+
        "  FITS file:\n"+
        "  {fpath_fits}").format(fpath_spe=fpath_spe, fpath_fits=fpath_fits))
 
-In[]:
+In [4]:
 def write_last_frame_to_fits(fpath_spe, fpath_fits):
     """
     Write the last frame of an SPE file to FITS format.
@@ -68,7 +68,7 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits):
     hdulist.writeto(fpath_fits)
     return None
 
-In[]:
+In [5]:
 sleep_time = 1 # seconds
 stop_msg = ("INFO: To stop program, hit Ctrl-C\n"+
             "      If in IPython Notebook, click \'Interrupt Kernel\'.")
@@ -108,7 +108,7 @@ while True:
 
 For testing:
 ```python
-In[]:
+In [6]:
 # TEST:
 # If test_hdulist is open, astropy probably has a lock on it.
 try:
