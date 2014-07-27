@@ -68,6 +68,7 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits):
     prihdr['EXPEND']   = (metadata['time_stamp_exposure_ended'],
                           'Time (us) from "Acquire"/"Run Inf" to exp end')
     hdulist.writeto(fpath_fits)
+    spe.close()
     return None
 
 In [5]:
