@@ -7,10 +7,10 @@ Timestamps from .spe files from LightField include an absolute timestamp from th
 * The timer-counter card timestamps are validation of the pulses being received. Any missed pulses will be obvious in the timestamps from the timer-counter card. Because recording timestamps from the timer-counter card is independent of trigger behavior, missed triggers do not affect the accuracy of per-frame timestamps. See page 69, Ch 6, External Sync (Readout Per Trigger) in the [ProEM System Manual](ftp://ftp.princetoninstruments.com/public/Manuals/Princeton%20Instruments/ProEM%20System%20Manual.pdf).
 
 Example script for formatting timestamps from .spe:
+
 **Note:** Until tsphot is a package, cd to where the read_spe module lives to import it.
 ```python
 In [1]:
-
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
 
 In [2]:
