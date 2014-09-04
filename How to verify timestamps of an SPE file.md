@@ -50,6 +50,7 @@ df_metadata = df_metadata.set_index(keys='frame_tracking_number')
 df_metadata = df_metadata[['time_stamp_exposure_started', 'time_stamp_exposure_ended']].applymap(lambda x: x / ticks_per_second)
 df_metadata = df_metadata[['time_stamp_exposure_started', 'time_stamp_exposure_ended']].applymap(lambda x: dt_begin + dt.timedelta(seconds=x))
 df_metadata[['diff_time_stamp_exposure_started', 'diff_time_stamp_exposure_ended']] = df_metadata - df_metadata.shift()
+df_metadata[['diff_time_stamp_exposure_ended-started']] = df_metadata['time_stamp_exposure_ended'] - df_metadata['time_stamp_exposure_started']
 # View the dataframe.
 print(df_metadata[:10])
 
