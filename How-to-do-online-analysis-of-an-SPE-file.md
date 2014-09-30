@@ -1,5 +1,10 @@
 How to reduce data for online analysis. This is a quick hack as of 2014-05-25.
 
+TODO:
+- When read_spe is a package, there's no need to cd to GitHub/tsphot in order to import read_spe.
+- When tsphot is a package, there's no need to cd to GitHub/tsphot at all.
+- Make this into a top-level script within tsphot.
+
 On argos-dev2, start an IPython Notebook from a Windows PowerShell:
 ```
 > ipython notebook
