@@ -151,7 +151,7 @@ while True:
                                             fpath_fits=fpath_fits))
         except (WindowsError, IOError) as err:
             print(err, file=sys.stderr)
-            print(("WARNING: A program has locked the FITS file.\n"+
+            print(("WARNING: A program may have locked the FITS file.\n"+
                    "Close the program (e.g. DS9) to allow writing to the FITS file.\n"+
                    "FITS file was not updated:\n"+
                    "{fpath_fits}").format(fpath_fits=fpath_fits),
