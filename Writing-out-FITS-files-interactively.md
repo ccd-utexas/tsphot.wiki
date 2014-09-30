@@ -5,7 +5,7 @@ Prototype module for autoguiding.
 In an IPython notebook:
 ```python
 In [1]:
-cd 'C:/Users/admin/Documents/GitHub/tsphot/'
+cd 'C:/Users/admin/Documents/GitHub/tsphot'
 
 In [2]:
 from __future__ import print_function, division, absolute_import
@@ -20,8 +20,9 @@ import matplotlib.pyplot as plt
 %matplotlib inline
 
 In [3]:
-fdir_spe   = os.path.abspath(r'D:\sync_to_White_Dwarf_Archive\20140930\SDSSJ2144+0100')
-fname_spe = 'SDSSJ2144+0100.spe'
+# Note: Change fdir_spe and fname_spe to your data directory and file name.
+fdir_spe   = os.path.abspath(r'D:\synced_to_White_Dwarf_Archive\20140629\SDSS_J160036.83+272117.8')
+fname_spe  = 'SDSS_J160036.83+272117.8.spe'
 fpath_spe  = os.path.join(fdir_spe, fname_spe)
 fdir_fits = os.path.abspath(r'C:\Windows\Temp')
 fname_fits_writing = 'temp_WRITING.fits'
@@ -109,8 +110,7 @@ print(stop_msg)
 print(sleep_msg)
 
 In [6]:
-# Note:
-# - If DS9 has temp.fits open, DS9 locks the file from being written to.
+# Note: If DS9 has temp.fits open, DS9 locks the file from being written to.
 write_fits = None
 while True:
     # Check the SPE file size for later comparison.
