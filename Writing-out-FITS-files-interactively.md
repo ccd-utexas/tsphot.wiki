@@ -21,8 +21,6 @@ import shutil
 import read_spe
 import datetime as dt
 from astropy.io import fits
-import matplotlib.pyplot as plt
-%matplotlib inline
 
 In [3]:
 # Note: Change fdir_spe and fname_spe to your data directory and file name.
