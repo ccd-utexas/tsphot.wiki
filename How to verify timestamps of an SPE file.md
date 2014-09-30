@@ -6,9 +6,13 @@ Timestamps from .spe files from LightField include an absolute timestamp from th
 * **When triggered with "Readout Per Frame", the effective timestamps are integer seconds, and all exposures begin on an integer second.** For each frame, the effective "exposure started" timestamp is the nearest integer second of that frame's "exposure started" timestamp from the timer-counter card. (The nearest integer second will be within 0.05 seconds of the timestamp. The small < 0.05 second difference is due to delay in fetching the computer's system time for the XML footer metadata's "absolute exposure started" timestamp.) The timestamp is the nearest integer second because the Trimble Thunderbolt E 1 pulse-per-second port is connected directly to the ProEM EXT-SYNC port. (You confirmed that the Trimble GPS was locked in your observing log, and even if the Trimble's time was not accurate - and thus the pulses not once per second on the second - then the times that the Trimble writes to the computer system clock once per minute will be different from the system time maintained by Domain Time Client. This discrepancy will be apparent in the Domain Time Client drift log.)
 * The timer-counter card timestamps are validation of the pulses being received. Any missed pulses will be obvious in the timestamps from the timer-counter card. Because recording timestamps from the timer-counter card is independent of trigger behavior, missed triggers do not affect the accuracy of per-frame timestamps. See page 69, Ch 6, External Sync (Readout Per Trigger) in the [ProEM System Manual](ftp://ftp.princetoninstruments.com/public/Manuals/Princeton%20Instruments/ProEM%20System%20Manual.pdf).
 
+TODO:
+- When read_spe is a package, there's no need to cd to GitHub/tsphot in order to import read_spe.
+- When tsphot is a package, there's no need to cd to GitHub/tsphot at all.
+- Make this into a top-level script within tsphot.
+
 Example script for formatting timestamps from .spe:
 
-**Note:** Until tsphot is a package, cd to where the read_spe module lives to import it.
 ```python
 In [1]:
 cd 'C:/Users/admin/Documents/GitHub/tsphot/'
