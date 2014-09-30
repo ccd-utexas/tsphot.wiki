@@ -43,7 +43,7 @@ print(("INFO:\n"+
        "{ff}").format(fs=fpath_spe, ffw=fpath_fits_writing, ff=fpath_fits))
 
 In [4]:
-def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36):
+def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36, orient='UPPER_LEFT'):
     """Write the last frame of an SPE file to FITS format.
 
     Parameters
@@ -54,7 +54,10 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36):
         Absolute path to temporary FITS file.
     pixscale : {0.36}, float, optional
         Plate scale (arcsec/superpixel).
-        Default value is for ProEM 1024B at Cassegrain focus on McDonald 2.1m.
+        Default value 0.36 arcsec/superpix is for ProEM 1024B at Cassegrain focus on McDonald 2.1m.
+    orient : {'UPPER_LEFT', 'LOWER_LEFT', 'UPPER_RIGHT', 'LOWER_RIGHT'}, string, optional
+        Location of pixel (0, 0) to match frame orientation for North-up, East-left.
+        Default value of (0, 0) in 'UPPER_LEFT' is for ProEM 2014B with default LightField settings.
     
     Returns
     -------
@@ -62,8 +65,7 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36):
     
     Notes
     -----
-    - (0,0) is in upper left for N up, E left (from default chip orientation).
-      The default for DS9 is (0,0) in lower left.
+    - The default for DS9 is to display (0, 0) in lower left.
     - If DS9 has temp.fits open, DS9 locks the file from being written to.
     - Do not use the file creation time for your final reductions.
       Use the timestamp from the SPE metadata XML footer, which is created after clicking "Stop".
@@ -74,6 +76,11 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36):
     (frame, metadata) = spe.get_frame(-1)
     if os.path.isfile(fpath_fits):
         os.remove(fpath_fits)
+    orient_options = ['UPPER_LEFT', 'UPPER_RIGHT', 'LOWER_LEFT', 'LOWER_RIGHT']
+    if orient not in orient_options:
+        raise IOError(("Invalid argument for orient:\n" +
+                       "Given: orient = {orient}\n" +
+                       "Valid options: {orient_options}").format(orient=orient, orient_options=orient_options))
     # Create FITS file.
     hdu = fits.PrimaryHDU(frame)
     hdulist = fits.HDUList([hdu])
@@ -94,10 +101,12 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36):
     prihdr['EXPEND']   = (expend,
                           'Time (s) from "Run Inf"/"Acquire" to exp end')
     exptime = expend - expstart
-    prihdr['EXPTIME']   = (exptime,
+    prihdr['EXPTIME']  = (exptime,
                           'Exposure time (s). EXPTIME = EXPEND - EXPSTART')
     prihdr['PIXSCALE'] = (pixscale,
                           'Plate scale (arcsec/superpixel)')
+    prihdr['ORIENT']   = (orient,
+                          'Location of (0,0) for North-up, East-left.')
     # Write FITS file. Close FITS and SPE files.
     hdulist.writeto(fpath_fits)
     hdulist.close()
