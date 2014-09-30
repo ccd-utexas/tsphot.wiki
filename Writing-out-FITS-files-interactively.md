@@ -106,7 +106,7 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36, orient='UPPER
     prihdr['PIXSCALE'] = (pixscale,
                           'Plate scale (arcsec/superpixel)')
     prihdr['ORIENT']   = (orient,
-                          'Location of (0,0) to display North-up, East-left')
+                          'Location of pixel (0,0) to display N-up, E-left')
     # Write FITS file. Close FITS and SPE files.
     hdulist.writeto(fpath_fits)
     hdulist.close()
