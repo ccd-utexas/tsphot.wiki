@@ -9,7 +9,7 @@ Timestamps from .spe files from LightField include an absolute timestamp from th
 TODO:
 - When read_spe is a package, there's no need to cd to GitHub/tsphot in order to import read_spe.
 - When tsphot is a package, there's no need to cd to GitHub/tsphot at all.
-- Make this into a top-level script within tsphot.
+- Make this into a top-level script within read_spe.
 
 Example script for formatting timestamps from .spe:
 
