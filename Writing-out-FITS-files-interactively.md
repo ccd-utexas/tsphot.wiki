@@ -2,6 +2,11 @@ Prototype module for autoguiding.
 
 **Note:** As of 2014-09-29, do not use this script for exporting from SPE to FITS. Use the "Export Data..." button in LightField then modify the FITS headers after export. The absolute timestamp in the SPE metadata XML footer is required for absolute timings. This script uses the file creation time as a temporary substitute for the absolute timestamp.
 
+TODO:
+- When read_spe is a package, there's no need to cd to GitHub/tsphot in order to import read_spe.
+- When tsphot is a package, there's no need to cd to GitHub/tsphot at all.
+- Make this into a top-level script within read_spe.
+
 In an IPython notebook:
 ```python
 In [1]:
