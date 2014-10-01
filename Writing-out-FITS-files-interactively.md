@@ -71,18 +71,16 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36, orient='UPPER
     - Do not use the file creation time for your final reductions.
       Use the timestamp from the SPE metadata XML footer, which is created after clicking "Stop".
     """
-    # Open SPE, load frame, check for existing FITS file.
+    # Open SPE, load frame.
     spe_ctime = os.path.getctime(fpath_spe)
     spe = read_spe.File(fpath_spe)
     (frame, metadata) = spe.get_frame(-1)
-    if os.path.isfile(fpath_fits):
-        os.remove(fpath_fits)
     orient_options = ['UPPER_LEFT', 'UPPER_RIGHT', 'LOWER_LEFT', 'LOWER_RIGHT']
     if orient not in orient_options:
         raise IOError(("Invalid argument for orient:\n" +
                        "Given: orient = {orient}\n" +
                        "Valid options: {orient_options}").format(orient=orient, orient_options=orient_options))
-    # Create FITS file.
+    # Construct FITS file in memory.
     hdu = fits.PrimaryHDU(frame)
     hdulist = fits.HDUList([hdu])
     prihdr = hdulist[0].header
@@ -108,8 +106,9 @@ def write_last_frame_to_fits(fpath_spe, fpath_fits, pixscale=0.36, orient='UPPER
                           'Plate scale (arcsec/superpixel)')
     prihdr['ORIENT']   = (orient,
                           'Location of pixel (0,0) to display N-up, E-left')
-    # Write FITS file. Close FITS and SPE files.
-    hdulist.writeto(fpath_fits)
+    # Write FITS file, overwriting if exists. Close FITS and SPE files.
+    with open(fpath_fits, 'wb') as fobj:
+        hdulist.writeto(fobj, clobber=True)
     hdulist.close()
     spe.close()
     return None
