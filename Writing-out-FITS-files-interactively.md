@@ -6,6 +6,7 @@ TODO:
 - When read_spe is a package, there's no need to cd to GitHub/tsphot in order to import read_spe.
 - When tsphot is a package, there's no need to cd to GitHub/tsphot at all.
 - Make this into a top-level script within read_spe.
+- Check for temp directory: http://stackoverflow.com/questions/847850/cross-platform-way-of-getting-temp-directory-in-python
 
 In an IPython notebook:
 ```python
