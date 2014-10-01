@@ -163,7 +163,7 @@ while True:
             print(("WARNING: A program may have locked the FITS file.\n"+
                    "Close the program (e.g. DS9) to allow writing to the FITS file.\n"+
                    "FITS file was not updated:\n"+
-                   "{fpath_fits}").format(fpath_fits=fpath_fits),
+                   "{ff}").format(ff=fpath_fits),
                   file=sys.stderr)
     # Set comparison variables for next iteration then sleep.
     fsize_spe_old = fsize_spe_new
