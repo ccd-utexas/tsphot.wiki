@@ -14,21 +14,26 @@ In [1]:
 cd 'C:/Users/admin/Documents/GitHub/tsphot'
 
 In [2]:
+# Standard libraries.
 from __future__ import print_function, division, absolute_import
 import os
 import sys
 import time
 import shutil
-import read_spe
+import tempfile
+import traceback
 import datetime as dt
+# Installed packages.
 from astropy.io import fits
+# Local modules.
+import read_spe
 
 In [3]:
 # Note: Change fdir_spe and fname_spe to your data directory and file name.
 fdir_spe   = os.path.abspath(r'D:\synced_to_White_Dwarf_Archive\20140629\SDSS_J160036.83+272117.8')
 fname_spe  = 'SDSS_J160036.83+272117.8.spe'
 fpath_spe  = os.path.join(fdir_spe, fname_spe)
-fdir_fits = os.path.abspath(r'C:\Windows\Temp')
+fdir_fits = tempfile.gettempdir()
 fname_fits_writing = 'temp_WRITING.fits'
 fpath_fits_writing = os.path.join(fdir_fits, fname_fits_writing)
 fname_fits = 'temp.fits'
@@ -136,7 +141,7 @@ while True:
         # write out a new FITS file...
         # Note: This script will not proceed past this point unless FITS file is deleted (i.e. by Guide82).
         if fsize_spe_old < fsize_spe_new:
-            print("INFO: SPE file has been updated.")
+            print("INFO: SPE file size has increased as of {dt_now}.".foramt(dt_now=dt.datetime.now()))
             if not os.path.isfile(fpath_fits):
                 print("INFO: FITS file has been deleted. Writing new FITS file.")
                 write_fits = True
@@ -149,7 +154,7 @@ while True:
         else:
             write_fits = False
     # Write to a temporary file then move as an atomic operation to prevent
-    # file access conflicts with Guide82.
+    # file access conflicts with Guide82. Only update SPE file size if successful.
     if write_fits:
         try:
             write_last_frame_to_fits(fpath_spe=fpath_spe,
@@ -158,15 +163,18 @@ while True:
             print(("INFO: FITS file updated at {dt_now}. FITS file:\n"+
                    "{ff}").format(dt_now=dt.datetime.now(),
                                   ff=fpath_fits))
-        except (WindowsError, IOError) as err:
-            print(err, file=sys.stderr)
+            fsize_spe_old = fsize_spe_new
+        except (WindowsError, IOError):
+            (exc_type, exc_value, exc_traceback) = sys.exc_info()
+            print(exc_type, file=sys.stderr)
+            print(exc_value, file=sys.stderr)
+            traceback.print_tb(exc_traceback, file=sys.stderr)
             print(("WARNING: A program may have locked the FITS file.\n"+
                    "Close the program (e.g. DS9) to allow writing to the FITS file.\n"+
                    "FITS file was not updated:\n"+
                    "{ff}").format(ff=fpath_fits),
                   file=sys.stderr)
-    # Set comparison variables for next iteration then sleep.
-    fsize_spe_old = fsize_spe_new
+    # Reset write_fits flag then sleep.
     write_fits = False
     time.sleep(sleep_time)
 ```
