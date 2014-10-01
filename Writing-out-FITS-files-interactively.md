@@ -132,9 +132,18 @@ while True:
         write_fits = True
     # ...otherwise check that a new FITS file should be written out.
     else:
-        # If LightField wrote to the SPE file, write out a new FITS file...
+        # If LightField wrote to the SPE file, and if temp.fits does not exist,
+        # write out a new FITS file...
+        # Note: This script will not proceed past this point unless FITS file is deleted (i.e. by Guide82).
         if fsize_spe_old < fsize_spe_new:
-            write_fits = True
+            print("INFO: SPE file has been updated.")
+            if not os.path.isfile(fpath_fits):
+                print("INFO: FITS file has been deleted. Writing new FITS file.")
+                write_fits = True
+            else:
+                print(("WARNING: FITS file exists. Not writing new FITS file:\n" +
+                       "{ff}").format(ff=fpath_fits)
+                write_fits = False
         # ...otherwise do nothing.
         else:
             write_fits = False
@@ -145,10 +154,9 @@ while True:
             write_last_frame_to_fits(fpath_spe=fpath_spe,
                                      fpath_fits=fpath_fits_writing)
             shutil.move(src=fpath_fits_writing, dst=fpath_fits)
-            print(("INFO: FITS file updated at {dt_now}.\n"+
-                   "FITS file:\n"+
-                   "{fpath_fits}").format(dt_now=dt.datetime.now(),
-                                            fpath_fits=fpath_fits))
+            print(("INFO: FITS file updated at {dt_now}. FITS file:\n"+
+                   "{ff}").format(dt_now=dt.datetime.now(),
+                                  ff=fpath_fits))
         except (WindowsError, IOError) as err:
             print(err, file=sys.stderr)
             print(("WARNING: A program may have locked the FITS file.\n"+
