@@ -142,7 +142,8 @@ while True:
                 write_fits = True
             else:
                 print(("WARNING: FITS file exists. Not writing new FITS file:\n" +
-                       "{ff}").format(ff=fpath_fits)
+                       "{ff}").format(ff=fpath_fits),
+                       file=sys.stderr)
                 write_fits = False
         # ...otherwise do nothing.
         else:
