@@ -30,9 +30,9 @@ import read_spe
 
 In [3]:
 # Note: Change fdir_spe and fname_spe to your data directory and file name.
-fdir_spe   = os.path.abspath(r'D:\synced_to_White_Dwarf_Archive\20140629\SDSS_J160036.83+272117.8')
-fname_spe  = 'SDSS_J160036.83+272117.8.spe'
-fpath_spe  = os.path.join(fdir_spe, fname_spe)
+fdir_spe = os.path.abspath(r'D:\synced_to_White_Dwarf_Archive\20140629\SDSS_J160036.83+272117.8')
+fname_spe = 'SDSS_J160036.83+272117.8.spe'
+fpath_spe = os.path.join(fdir_spe, fname_spe)
 fdir_fits = tempfile.gettempdir()
 fname_fits_writing = 'temp_WRITING.fits'
 fpath_fits_writing = os.path.join(fdir_fits, fname_fits_writing)
