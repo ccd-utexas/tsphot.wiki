@@ -141,7 +141,7 @@ while True:
         # write out a new FITS file...
         # Note: This script will not proceed past this point unless FITS file is deleted (i.e. by Guide82).
         if fsize_spe_old < fsize_spe_new:
-            print("INFO: SPE file size has increased as of {dt_now}.".foramt(dt_now=dt.datetime.now()))
+            print("INFO: SPE file size has increased as of {dt_now}.".format(dt_now=dt.datetime.now()))
             if not os.path.isfile(fpath_fits):
                 print("INFO: FITS file has been deleted. Writing new FITS file.")
                 write_fits = True
