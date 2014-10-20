@@ -251,7 +251,7 @@ set_2_difference_long_unbiased_scaled: (median, sigmaG) = (25.155477031802107, 3
 ## Figures: set_1_difference_long_unbiased_scaled
 
 ## Figures: set_2_dark_short_unbiased
-
+![](/Users/harrold/Downloads/20141019_test_scaled_darks/histogram_set_2_dark_short_unbiased.jpeg)
 ## Figures: set_2_dark_long_unbiased_scaled
 
 ## Figures: set_2_difference_long_unbiased_scaled
