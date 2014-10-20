@@ -226,14 +226,32 @@ median(dark_short_unbiased / dark_long_unbiased) = 0.0685021748155
 Scaling factor from exptimes:
 median(dark_long_unbiased_scaled / dark_long_unbiased) = 0.0999399959997
 set_1_dark_short_unbiased: (median, sigmaG) = (50.0, 5.9304088740224081)
+[Figures: set_1_dark_short_unbiased]
 set_1_dark_long_unbiased_scaled: (median, sigmaG) = (72.956197079805307, 4.5192234234926927)
+[Figures: set_1_dark_long_unbiased_scaled]
 set_1_difference_long_unbiased_scaled: (median, sigmaG) = (22.757517167811173, 3.7060607359444324)
+[Figures: set_1_difference_long_unbiased_scaled]
 set_i = set_2
 Scaling factor from data:
 median(dark_short_unbiased / dark_long_unbiased) = 0.065085054543
 Scaling factor from exptimes:
 median(dark_long_unbiased_scaled / dark_long_unbiased) = 0.0999399959997
 set_2_dark_short_unbiased: (median, sigmaG) = (47.0, 5.1891077647696076)
+[Figures: set_2_dark_short_unbiased]
 set_2_dark_long_unbiased_scaled: (median, sigmaG) = (72.656377091806107, 4.4451377935993701)
+[Figures: set_2_dark_long_unbiased_scaled]
 set_2_difference_long_unbiased_scaled: (median, sigmaG) = (25.155477031802107, 3.6301958647728187)
+[Figures: set_2_difference_long_unbiased_scaled]
 ```
+
+## Figures: set_1_dark_short_unbiased
+
+## Figures: set_1_dark_long_unbiased_scaled
+
+## Figures: set_1_difference_long_unbiased_scaled
+
+## Figures: set_2_dark_short_unbiased]
+
+## Figures: set_2_dark_long_unbiased_scaled]
+
+## Figures: set_2_difference_long_unbiased_scaled]
