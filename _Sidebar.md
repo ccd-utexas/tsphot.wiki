@@ -15,3 +15,7 @@
 # Post-acquisition reductions
 
 * [How to verify timestamps of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-verify-timestamps-of-an-SPE-file)
+
+# Instrument testing
+
+* [Test scalability of dark frames](https://github.com/ccd-utexas/tsphot/wiki/Test-scalability-of-dark-frames)
