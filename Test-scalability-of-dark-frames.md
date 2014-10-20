@@ -121,4 +121,119 @@ Out [4]:
      master: exptime = 2.998
 
 In [5]:
+# Subtract bias from all master darks.
+# Check that subtraction was done correctly: unbiased = master - bias ==> master = unbiased + bias
+for set_i in sorted(data_dict.keys()):
+    master_bias = data_dict[set_i]['bias']['master']
+    for dark_type in ['dark_short', 'dark_long']:
+        data_dict[set_i][dark_type]['master_unbiased'] = ccdproc.subtract_bias(ccd=data_dict[set_i][dark_type]['master'],
+                                                                               master=master_bias)
+        all_correct = np.all(data_dict[set_i][dark_type]['master'].data == \
+                             data_dict[set_i][dark_type]['master_unbiased'].data + master_bias.data)
+        if not all_correct:
+            raise AssertionError(("Program error. master != master_unbiased + bias\n" + 
+                                  "set_i = {si}\n" +
+                                  "dark_type = {dt}").format(si=set_i, dt=dark_type))
+        else:
+            print(("Confirmed: master == master_unbiased + bias\n" + 
+                   "set_i = {si}\n" +
+                   "dark_type = {dt}").format(si=set_i, dt=dark_type))
+
+Out [5]:
+INFO: The uncertainty classes used do not support the propagation of correlated errors, so uncertainties will be propagated assuming they are uncorrelated [astropy.nddata.nddata]
+Confirmed: master == master_unbiased + bias
+set_i = set_1
+dark_type = dark_short
+Confirmed: master == master_unbiased + bias
+set_i = set_1
+dark_type = dark_long
+Confirmed: master == master_unbiased + bias
+set_i = set_2
+dark_type = dark_short
+set_i = set_2
+dark_type = dark_long
+
+In [6]:
+# Scale long darks to that of short exptime.
+# Check that scaling was done correctly: scale dark_short to own exposure time == dark_short
+for set_i in sorted(data_dict.keys()):
+    for dark_type in ['dark_short', 'dark_long']:
+        image_shape = data_dict[set_i][dark_type]['master_unbiased'].data.shape
+        zeros = ccdproc.CCDData(data=np.zeros(image_shape), unit=astropy.units.adu)
+        master_unbiased_scaled = \
+            -1.0 * ccdproc.subtract_dark(ccd=zeros,
+                                         master=data_dict[set_i][dark_type]['master_unbiased'],
+                                         dark_exposure=utils.get_exptime_prog(data_dict[set_i][dark_type]['master_unbiased'].meta['footer_xml']) * astropy.units.second,
+                                         data_exposure=utils.get_exptime_prog(data_dict[set_i]['dark_short']['master_unbiased'].meta['footer_xml']) * astropy.units.second,
+                                         scale=True).data
+        data_dict[set_i][dark_type]['master_unbiased_scaled'] = ccdproc.CCDData(data=master_unbiased_scaled,
+                                                                                unit=astropy.units.adu)
+    all_correct = np.all(data_dict[set_i]['dark_short']['master_unbiased'].data == data_dict[set_i]['dark_short']['master_unbiased_scaled'].data)
+    if not all_correct:
+        raise AssertionError(("Program error. dark_short scaled to own exposure time != dark_short\n" + 
+                              "set_i = {si}").format(si=set_i))
+    else:
+        print(("Confirmed: dark_short scaled to own exposure time == dark_short\n" + 
+                "set_i = {si}").format(si=set_i))
+
+Out[6]:
+Confirmed: dark_short scaled to own exposure time == dark_short
+set_i = set_1
+Confirmed: dark_short scaled to own exposure time == dark_short
+set_i = set_2
+
+In [7]:
+# Check rate of growth of dark current and compare to scaled dark current.
+def describe_data(data_arr, data_str):
+    print("{ds}: (median, sigmaG) = {tup}".format(ds=data_str,
+                                                  tup=(np.median(data_arr), astroML_stats.sigmaG(data_arr))))
+    plt.imshow(data_arr, interpolation='none')
+    plt.colorbar()
+    title = data_str
+    plt.suptitle(title)
+    plt.savefig(os.path.join(fpath_parent, title+'.pdf'), bbox_inches='tight')
+    plt.show()
+    astroML_plot.hist(np.ravel(data_arr), bins='scott', histtype='step')
+    title = 'histogram_'+title
+    plt.suptitle(title)
+    plt.xlabel('ADU')
+    plt.ylabel('number of pixels')
+    plt.savefig(os.path.join(fpath_parent, title+'.pdf'), bbox_inches='tight')
+    plt.show()
+    return None
+
+
+for set_i in sorted(data_dict.keys()):
+    dark_short_unbiased = data_dict[set_i]['dark_short']['master_unbiased'].data
+    dark_long_unbiased = data_dict[set_i]['dark_long']['master_unbiased'].data
+    dark_long_unbiased_scaled = data_dict[set_i]['dark_long']['master_unbiased_scaled'].data
+    difference = dark_long_unbiased_scaled - dark_short_unbiased
+    print("set_i = {si}".format(si=set_i))
+    print(("Scaling factor from data:\n" +
+           "median(dark_short_unbiased / dark_long_unbiased) = {med}").format(med=np.median(dark_short_unbiased / \
+                                                                                            dark_long_unbiased)))
+    print(("Scaling factor from exptimes:\n" +
+           "median(dark_long_unbiased_scaled / dark_long_unbiased) = {med}").format(med=np.median(dark_long_unbiased_scaled / \
+                                                                                                  dark_long_unbiased)))
+    describe_data(data_arr=dark_short_unbiased, data_str=set_i+'_dark_short_unbiased')
+    describe_data(data_arr=dark_long_unbiased_scaled, data_str=set_i+'_dark_long_unbiased_scaled')
+    describe_data(data_arr=difference, data_str=set_i+'_difference_long_unbiased_scaled')
+
+Out [7]:
+set_i = set_1
+Scaling factor from data:
+median(dark_short_unbiased / dark_long_unbiased) = 0.0685021748155
+Scaling factor from exptimes:
+median(dark_long_unbiased_scaled / dark_long_unbiased) = 0.0999399959997
+set_1_dark_short_unbiased: (median, sigmaG) = (50.0, 5.9304088740224081)
+set_1_dark_long_unbiased_scaled: (median, sigmaG) = (72.956197079805307, 4.5192234234926927)
+set_1_difference_long_unbiased_scaled: (median, sigmaG) = (22.757517167811173, 3.7060607359444324)
+set_i = set_2
+Scaling factor from data:
+median(dark_short_unbiased / dark_long_unbiased) = 0.065085054543
+Scaling factor from exptimes:
+median(dark_long_unbiased_scaled / dark_long_unbiased) = 0.0999399959997
+set_2_dark_short_unbiased: (median, sigmaG) = (47.0, 5.1891077647696076)
+set_2_dark_long_unbiased_scaled: (median, sigmaG) = (72.656377091806107, 4.4451377935993701)
+set_2_difference_long_unbiased_scaled: (median, sigmaG) = (25.155477031802107, 3.6301958647728187)
 ```
