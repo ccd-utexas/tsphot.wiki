@@ -226,11 +226,20 @@ median(dark_short_unbiased / dark_long_unbiased) = 0.0685021748155
 Scaling factor from exptimes:
 median(dark_long_unbiased_scaled / dark_long_unbiased) = 0.0999399959997
 set_1_dark_short_unbiased: (median, sigmaG) = (50.0, 5.9304088740224081)
-[Figures: set_1_dark_short_unbiased]
+```
+![set_1_dark_short_unbiased.png](Test-scalability-of-dark-frames_images/set_1_dark_short_unbiased.png)
+![histogram_set_1_dark_short_unbiased.png](Test-scalability-of-dark-frames_images/histogram_set_1_dark_short_unbiased.png)
+```python
 set_1_dark_long_unbiased_scaled: (median, sigmaG) = (72.956197079805307, 4.5192234234926927)
-[Figures: set_1_dark_long_unbiased_scaled]
+```
+![set_1_dark_long_unbiased_scaled.png](Test-scalability-of-dark-frames_images/set_1_dark_long_unbiased_scaled.png)
+![histogram_set_1_dark_long_unbiased_scaled.png](Test-scalability-of-dark-frames_images/histogram_set_1_dark_long_unbiased_scaled.png)
+```python
 set_1_difference_long_unbiased_scaled: (median, sigmaG) = (22.757517167811173, 3.7060607359444324)
-[Figures: set_1_difference_long_unbiased_scaled]
+```
+![set_1_difference_long_unbiased_scaled.png](Test-scalability-of-dark-frames_images/set_1_difference_long_unbiased_scaled.png)
+![histogram_set_1_difference_long_unbiased_scaled.png](Test-scalability-of-dark-frames_images/histogram_set_1_difference_long_unbiased_scaled.png)
+```python
 set_i = set_2
 Scaling factor from data:
 median(dark_short_unbiased / dark_long_unbiased) = 0.065085054543
