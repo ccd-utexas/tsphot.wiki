@@ -1,10 +1,15 @@
-# Summary
+# Source code
+
+The code version that was used for this demo (2014-10-19, pipeline branch):
+https://github.com/ccd-utexas/tsphot/tree/a954598ec8c86ead75bb69a2a9e68b9c7093c7b6
 
 The IPython Notebook for this test and all source files and output is located at:
 ```
 lonestar@tacc.utexas.edu:
 /corral-repl/utexas/White_Dwarf_Archive/ProEM_1024B/instrument_testing/20141019_test_scaled_darks
 ```
+
+# Summary
 
 Scaling the dark frames overestimates the dark current by ~45% (e.g. dark current is actually 50 ADU whereas scaling calculates a dark current of 73 ADU), except for the top ~30 rows (binned 4x4, top ~120 rows unbinned), where the dark current overestimate decreases incrementally until row 0, where the dark current is underestimated by ~10% (e.g. dark current is actually 50 ADU, but scaling calculates a dark current of 45 ADU).
 
