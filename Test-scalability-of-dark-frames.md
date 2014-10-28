@@ -11,6 +11,8 @@ lonestar@tacc.utexas.edu:
 
 # Summary
 
+TODO: The gradient (below, a read noise offset?) can be completely removed by subtracting the row median from every row. This gradient in the data can be completely removed by subtracting the median of each row from every pixel in that row. This works as long as more than 50% of the pixel in each row are due to sky.
+
 Scaling the dark frames overestimates the dark current by ~45% (e.g. dark current is actually 50 ADU whereas scaling calculates a dark current of 73 ADU), except for the top ~30 rows (binned 4x4, top ~120 rows unbinned), where the dark current overestimate decreases incrementally until row 0, where the dark current is underestimated by ~10% (e.g. dark current is actually 50 ADU, but scaling calculates a dark current of 45 ADU).
 
 Impact on data:
