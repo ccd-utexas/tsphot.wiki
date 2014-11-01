@@ -10,7 +10,7 @@
 
 # Online analysis
 
-* [How to do online analysis of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-do-online-analysis-of-an-SPE-file)
+* [Online analysis](https://github.com/ccd-utexas/tsphot/wiki/Online-analysis)
 
 # Post-acquisition analysis
 
