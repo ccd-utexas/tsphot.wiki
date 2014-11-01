@@ -2,6 +2,7 @@
 Extract frames from an SPE file that LightField cannot open.
 
 # IPython notebook
+Follow this IPython notebook:  
 [export_corrupted_spe_to_fits.ipynb](http://nbviewer.ipython.org/gist/ccd-admin/742376a776ff2510e1b0)
 
 # Notes
