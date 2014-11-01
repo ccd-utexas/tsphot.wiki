@@ -8,16 +8,16 @@
 
 * [Writing out FITS files interactively](https://github.com/ccd-utexas/tsphot/wiki/Writing-out-FITS-files-interactively)
 
-# Online analysis reductions
+# Online analysis
 
 * [How to do online analysis of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-do-online-analysis-of-an-SPE-file)
 
-# Post-acquisition reductions
+# Post-acquisition analysis
 
-* [How to verify timestamps of an SPE file](https://github.com/ccd-utexas/tsphot/wiki/How-to-verify-timestamps-of-an-SPE-file)
+* [Extract timestamps from any SPE file (corrupted or not)](https://github.com/ccd-utexas/tsphot/wiki/Extract-timestamps-from-any-SPE-file-(corrupted-or-not))
 
 * [Export corrupted SPE to FITS](https://github.com/ccd-utexas/tsphot/wiki/Export-corrupted-SPE-to-FITS)
 
-# Instrument testing
+# Instrument tests
 
 * [Test scalability of dark frames](https://github.com/ccd-utexas/tsphot/wiki/Test-scalability-of-dark-frames)
