@@ -6,7 +6,7 @@
 
 * [Interact with an SPE file](https://github.com/ccd-utexas/tsphot/wiki/Interactive-analysis-with-an-SPE-file)
 
-* [Writing out FITS files interactively](https://github.com/ccd-utexas/tsphot/wiki/Writing-out-FITS-files-interactively)
+* [Continuously export the last frame in an SPE file to FITS](https://github.com/ccd-utexas/tsphot/wiki/Continuously-export-the-last-frame-in-an-SPE-file-to-FITS)
 
 # Online analysis
 
