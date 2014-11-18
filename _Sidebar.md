@@ -18,6 +18,8 @@
 
 * [Export corrupted SPE to FITS](https://github.com/ccd-utexas/tsphot/wiki/Export-corrupted-SPE-to-FITS)
 
+* [Analysis walkthrough](https://github.com/ccd-utexas/tsphot/wiki/Analysis-walkthrough)
+
 # Instrument tests
 
 * [Test scalability of dark frames](https://github.com/ccd-utexas/tsphot/wiki/Test-scalability-of-dark-frames)
