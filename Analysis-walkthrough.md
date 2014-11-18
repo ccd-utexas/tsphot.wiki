@@ -1,6 +1,7 @@
 TODO: link to gist
 
 - notebook  
+http://nbviewer.ipython.org/gist/ccd-admin/9b02625817e6b1162079
 https://gist.github.com/ccd-admin/9b02625817e6b1162079
 
 - config  
