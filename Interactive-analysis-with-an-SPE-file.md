@@ -21,3 +21,5 @@ In [4]:
 print(metadata)
 plt.imshow(frame)
 ```
+
+TODO: Show how to use python introspection tools (tab-completion, dir(), help(), ?, ??) to examine attributes of SPE file such as header metadata for byte offsets and and footer metadata for XML.
