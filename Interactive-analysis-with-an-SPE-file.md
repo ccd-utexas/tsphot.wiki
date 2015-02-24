@@ -22,4 +22,8 @@ print(metadata)
 plt.imshow(frame)
 ```
 
-TODO: Show how to use python introspection tools (tab-completion, dir(), help(), ?, ??) to examine attributes of SPE file such as header metadata for byte offsets and and footer metadata for XML.
+Use python's introspection tools (tab-completion, `dir()`, `help()`, `?`, `??`) to examine attributes of SPE file such as header metadata for byte offsets and and footer metadata for XML.
+
+See https://github.com/ccd-utexas/tsphot/wiki/Extract-timestamps-from-any-SPE-file-(corrupted-or-not) for an example of interacting with the SPE file's XML footer.
+
+TODO: make an ipython notebook for this wiki page
