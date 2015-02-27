@@ -1,1 +1,2 @@
-test
+This IPython notebook has as section 'Verify timestamps' showing a prototype module for verifying timestamps. As of 2015-02-27, this code is still a work in progress.  
+[20140826T105000_tsphot_align-images_verify-timestamps.ipynb](https://gist.github.com/ccd-admin/72f9a782b9917dfcc72b)
