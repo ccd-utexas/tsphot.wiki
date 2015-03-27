@@ -25,3 +25,7 @@
 * [Test scalability of dark frames](https://github.com/ccd-utexas/tsphot/wiki/Test-scalability-of-dark-frames)
 
 * [Verify timestamps](https://github.com/ccd-utexas/tsphot/wiki/Verify-timestamps)
+
+# Development
+
+* [Example troubleshooting read_spe.py XML footer]()
