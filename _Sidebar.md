@@ -28,4 +28,4 @@
 
 # Development
 
-* [Example troubleshooting read_spe.py XML footer]()
+* [Example debugging reading of SPE XML footer using `read_spe.py`](https://github.com/ccd-utexas/tsphot/wiki/Demo_debug_read_spe_xml)
