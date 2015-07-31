@@ -11,11 +11,12 @@ Other resources:
 * Fast start for data analysis with python: Python For Data Analysis, 2013 (ebook available at UT): http://catalog.lib.utexas.edu/record=b8194049~S29
 * Learning Python, 5th ed, 2013 (ebook available at UT): http://catalog.lib.utexas.edu/record=b8725962~S29
 
-Demo of data reduction: https://github.com/ccd-utexas/tsphot/wiki/Analysis-walkthrough  
+Demo of data reduction and analysis: https://github.com/ccd-utexas/tsphot/wiki/Analysis-walkthrough  
 This process will need to be scripted in a top-level script (e.g. `main.py`) as part of online analysis.
 
 TODO items:
 * Read "Python and HDF5" (above).
-* Follow the demo for data reduction (above).
+* Follow the demo for data reduction and analysis (above).
 * Review the code for 'TODO' flags related to HDF5, e.g. https://github.com/ccd-utexas/tsphot/blob/develop/utils.py#L277-L316
 * Review issues related to HDF5: e.g. https://github.com/ccd-utexas/tsphot/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+hdf5
+* The overall pipeline will follow the demo of data reduction and analysis (above). The user will create and save "reduce_config.json" then run `main.py` as a script. The script checks that the hdf5 file exists, creates it if not, and checks whether the frames need to be re-reduced. As the frames are confirmed as being reduced, a csv file of the extraced light curve is checked for whether it needs to be created or modified. It is created as a pandas dataframe and is kept in-memory for displaying online analysis.
