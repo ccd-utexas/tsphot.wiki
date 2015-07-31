@@ -20,3 +20,4 @@ TODO items:
 * Review the code for 'TODO' flags related to HDF5, e.g. https://github.com/ccd-utexas/tsphot/blob/develop/utils.py#L277-L316
 * Review issues related to HDF5: e.g. https://github.com/ccd-utexas/tsphot/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+hdf5
 * The overall pipeline will follow the demo of data reduction and analysis (above). The user will create and save "reduce_config.json" then run `main.py` as a script. The script checks that the hdf5 file exists, creates it if not, and checks whether the frames need to be re-reduced. As the frames are confirmed as being reduced, a csv file of the extraced light curve is checked for whether it needs to be created or modified. It is created as a pandas dataframe and is kept in-memory for displaying online analysis.
+* Make test cases for all code using pytest: http://pytest.org/latest/
