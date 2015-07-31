@@ -3,7 +3,9 @@ As of 2015-07-31, the develop branch of `tsphot` loads all data into memory (RAM
 * Loading all data into memory slows down iterative frame removal. The entire data set needs to be loaded into memory again in order to omit 5 frames due to clouds.
 
 A solution to this problem is to use a on-disk file format that has random access (i.e. access data by index) and has fast input/output (e.g. using a binary tree). HDF5 is a popular cross-platform format for this purpose. Useful books for incorporating HDF5 into `tsphot`:
-* Python and HDF5, 2014 (ebook available at UT): http://site.ebrary.com/lib/utexas/detail.action?docID=10789966
+* Python and HDF5, 2014 (ebook available at UT):  
+  * http://site.ebrary.com/lib/utexas/detail.action?docID=10789966
+  * http://www.h5py.org/
 
 Other resources:
 * Fast start for data analysis with python: Python For Data Analysis, 2013 (ebook available at UT): http://catalog.lib.utexas.edu/record=b8194049~S29
@@ -12,3 +14,8 @@ Other resources:
 Demo of data reduction: https://github.com/ccd-utexas/tsphot/wiki/Analysis-walkthrough  
 This process will need to be scripted in a top-level script (e.g. `main.py`) as part of online analysis.
 
+TODO items:
+* Read "Python and HDF5" (above).
+* Follow the demo for data reduction (above).
+* Review the code for 'TODO' flags related to HDF5, e.g. https://github.com/ccd-utexas/tsphot/blob/develop/utils.py#L277-L316
+* Review issues related to HDF5: e.g. https://github.com/ccd-utexas/tsphot/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+hdf5
